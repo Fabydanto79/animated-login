@@ -1,0 +1,274 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+.character {
+    margin-bottom: 30px;
+    position: relative;
+    height: 200px;
+}
+
+.head {
+    width: 150px;
+    height: 150px;
+    background: #ffd93d;
+    border-radius: 50%;
+    margin: 0 auto;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.eyes {
+    display: flex;
+    justify-content: space-around;
+    padding: 50px 30px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.eye {
+    width: 30px;
+    height: 30px;
+    background: white;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.pupil {
+    width: 15px;
+    height: 15px;
+    background: #333;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+}
+
+.mouth {
+    width: 40px;
+    height: 20px;
+    border: 3px solid #333;
+    border-top: none;
+    border-radius: 0 0 40px 40px;
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: all 0.3s ease;
+}
+
+.hands {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.hand {
+    width: 40px;
+    height: 40px;
+    background: #ffd93d;
+    border-radius: 50%;
+    position: absolute;
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+
+.left-hand {
+    left: -20px;
+    top: 50px;
+}
+
+.right-hand {
+    right: -20px;
+    top: 50px;
+}
+
+/* Animazione occhi coperti */
+.character.covering .hand {
+    opacity: 1;
+}
+
+.character.covering .left-hand {
+    left: 25px;
+    top: 45px;
+}
+
+.character.covering .right-hand {
+    right: 25px;
+    top: 45px;
+}
+
+.character.covering .eye {
+    height: 5px;
+}
+
+/* Animazione OK */
+.character.success .head {
+    animation: nod-yes 0.5s ease;
+}
+
+.character.success .mouth {
+    border-radius: 40px 40px 0 0;
+    border-top: 3px solid #333;
+    border-bottom: none;
+    bottom: 35px;
+}
+
+.character.success .right-hand {
+    opacity: 1;
+    right: -30px;
+    top: 80px;
+    width: 35px;
+    height: 50px;
+    border-radius: 20px;
+    background: #ffd93d;
+    transform: rotate(20deg);
+}
+
+.character.success .right-hand::before {
+    content: '👌';
+    font-size: 35px;
+    position: absolute;
+    top: -5px;
+    left: -2px;
+}
+
+/* Animazione NO */
+.character.error .head {
+    animation: shake-no 0.5s ease;
+}
+
+.character.error .eye {
+    height: 3px;
+}
+
+.character.error .mouth {
+    width: 30px;
+    height: 15px;
+    border-radius: 0 0 20px 20px;
+}
+
+@keyframes nod-yes {
+    0%, 100% { transform: translateY(0); }
+    25% { transform: translateY(10px); }
+    75% { transform: translateY(-10px); }
+}
+
+@keyframes shake-no {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-15deg); }
+    75% { transform: rotate(15deg); }
+}
+
+.login-form {
+    margin-top: 20px;
+}
+
+.login-form h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#message {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#message.show {
+    opacity: 1;
+}
+
+#message.success {
+    background: #d4edda;
+    color: #155724;
+}
+
+#message.error {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 20px;
+    }
+
+    .head {
+        width: 120px;
+        height: 120px;
+    }
+}
